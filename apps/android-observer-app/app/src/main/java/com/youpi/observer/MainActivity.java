@@ -66,7 +66,7 @@ public class MainActivity extends Activity {
 
         // Header Title
         TextView tvTitle = new TextView(this);
-        tvTitle.setText("Mitto Pay SMS Gateway");
+        tvTitle.setText("Trust Baazaar Pay SMS Gateway");
         tvTitle.setTextColor(Color.WHITE);
         tvTitle.setTextSize(22f);
         tvTitle.setTypeface(null, Typeface.BOLD);
@@ -334,8 +334,8 @@ public class MainActivity extends Activity {
 
     private void showProminentDisclosureDialog() {
         new android.app.AlertDialog.Builder(this)
-            .setTitle("Mitto Pay — Sensitive Permissions Notice")
-            .setMessage("Mitto Pay SMS Gateway requires SMS access (RECEIVE_SMS, READ_SMS) strictly to detect inbound bank credit and UPI alerts for real-time payment reconciliation.\n\n"
+            .setTitle("Trust Baazaar Pay — Sensitive Permissions Notice")
+            .setMessage("Trust Baazaar Pay SMS Gateway requires SMS access (RECEIVE_SMS, READ_SMS) strictly to detect inbound bank credit and UPI alerts for real-time payment reconciliation.\n\n"
                       + "• On-Device Filtering: All personal, promotional, or non-banking SMS are discarded directly on this phone and are never transmitted.\n"
                       + "• Data Minimization: Only alerts from official financial institution sender codes (e.g., VK-HDFCBK, SBIINB, AXISBK) are processed.\n"
                       + "• Security: Data is transmitted over encrypted TLS authenticated with HMAC-SHA256 to your configured merchant gateway.\n\n"

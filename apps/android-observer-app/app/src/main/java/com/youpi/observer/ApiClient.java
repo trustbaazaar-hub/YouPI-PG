@@ -27,7 +27,7 @@ public class ApiClient {
     public ApiClient(Context context) {
         this.context = context.getApplicationContext();
         SharedPreferences primaryPrefs = this.context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        // Fallback to legacy prefs if already paired prior to Mitto Pay branding
+        // Fallback to legacy prefs if already paired prior to Trust Baazaar Pay branding
         if (!primaryPrefs.contains("device_id")) {
             SharedPreferences legacyPrefs = this.context.getSharedPreferences(LEGACY_PREFS_NAME, Context.MODE_PRIVATE);
             if (legacyPrefs.contains("device_id")) {
@@ -123,7 +123,7 @@ public class ApiClient {
             String signature = calculateHmacSha256(sigPayload, signingKey);
 
             String response = postJson(endpoint, bodyString, deviceId, tsStr, signature);
-            Log.i(TAG, "SMS dispatched to Mitto Pay Gateway: " + (response != null ? "OK" : "FAILED"));
+            Log.i(TAG, "SMS dispatched to Trust Baazaar Pay Gateway: " + (response != null ? "OK" : "FAILED"));
             return response != null;
         } catch (Exception e) {
             Log.e(TAG, "sendSms error: " + e.getMessage(), e);

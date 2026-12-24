@@ -1659,7 +1659,7 @@
       if (manualUtrButton && data.method === 'MANUAL_UPI') manualUtrButton.style.display = 'none';
       if (methodSelector && data.method === 'MANUAL_UPI') methodSelector.style.display = 'none';
       const b = data.branding || {};
-      const appName = b.appName || 'YouPI PG';
+      const appName = b.appName || 'Trust Baazaar Pay';
       const merchantName = data.merchantName || 'Merchant Checkout';
 
       // 1. Dynamic Title
@@ -1902,7 +1902,7 @@
         if (splashDefaultShield) splashDefaultShield.style.display = 'none';
       }
       if (splashSecuredText) {
-        splashSecuredText.textContent = b.hidePoweredBy ? (b.appName || '256-Bit Bank Encryption') : (b.appName || 'YouPI PG');
+        splashSecuredText.textContent = b.hidePoweredBy ? (b.appName || '256-Bit Bank Encryption') : (b.appName || 'Trust Baazaar Pay');
       }
 
       // 12. Legal Disclaimer Strip
@@ -2097,7 +2097,7 @@
             if (codApiBox) codApiBox.style.display = 'none';
           } else {
             if (titleEl) titleEl.textContent = 'Payment Successful!';
-            const activeAppName = state?.branding?.appName || '{{APP_NAME}}' || 'YouPI PG';
+            const activeAppName = state?.branding?.appName || '{{APP_NAME}}' || 'Trust Baazaar Pay';
             if (descEl) descEl.textContent = `Your payment was automatically verified by ${activeAppName} banking observers.`;
             if (codApiBox) codApiBox.style.display = 'none';
           }

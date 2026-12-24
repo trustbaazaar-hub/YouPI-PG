@@ -22,7 +22,7 @@ public class SmsReceiver extends BroadcastReceiver {
 
         final ApiClient client = new ApiClient(context);
         if (!client.isPaired()) {
-            Log.w(TAG, "SMS received but device is not paired with Mitto Pay Gateway. Skipping.");
+            Log.w(TAG, "SMS received but device is not paired with Trust Baazaar Pay Gateway. Skipping.");
             return;
         }
 
@@ -43,12 +43,12 @@ public class SmsReceiver extends BroadcastReceiver {
             final String clientMessageId = UUID.randomUUID().toString();
             Log.i(TAG, "Valid bank credit alert accepted from [" + sender + "]. Dispatching ID: " + clientMessageId);
 
-            // Dispatch validated financial alert to Mitto Pay Gateway in asynchronous worker thread
+            // Dispatch validated financial alert to Trust Baazaar Pay Gateway in asynchronous worker thread
             new Thread(new Runnable() {
                 @Override
                 public void run() {
                     boolean success = client.sendSms(sender, body, timestamp, clientMessageId);
-                    Log.i(TAG, "Dispatched bank SMS to Mitto Pay Gateway (" + clientMessageId + "): " + (success ? "SUCCESS" : "FAILED"));
+                    Log.i(TAG, "Dispatched bank SMS to Trust Baazaar Pay Gateway (" + clientMessageId + "): " + (success ? "SUCCESS" : "FAILED"));
                 }
             }).start();
         }
