@@ -2714,7 +2714,9 @@
       const branding = state?.branding || {};
       renderSupportInfo({
         supportEmails: branding.supportEmails || (branding.supportEmail ? [branding.supportEmail] : []),
-        supportMobiles: branding.supportMobiles || (branding.supportMobile ? [branding.supportMobile] : [])
+        supportMobiles: branding.supportMobiles || (branding.supportMobile ? [branding.supportMobile] : []),
+        paymentConfirmEmails: branding.paymentConfirmEmails || [],
+        paymentConfirmMobiles: branding.paymentConfirmMobiles || []
       });
     }
 
@@ -2732,6 +2734,18 @@
 
       if (emailBox) {
         emailBox.innerHTML = `<strong>Email:</strong> ${emails.join(', ')}`;
+      }
+      if (emailBox && info && (info.paymentConfirmEmails?.length || info.paymentConfirmMobiles?.length)) {
+        let pc = document.getElementById('helpModalPaymentConfirm');
+        if (!pc) {
+          pc = document.createElement('div');
+          pc.id = 'helpModalPaymentConfirm';
+          pc.style.cssText = 'margin-bottom:12px; font-size:12px;';
+          emailBox.insertAdjacentElement('afterend', pc);
+        }
+        const pe = (info.paymentConfirmEmails || []).join(', ');
+        const pm = (info.paymentConfirmMobiles || []).join(', ');
+        pc.innerHTML = `<strong>Payment confirmation:</strong> ${[pe, pm].filter(Boolean).map(v => escapeHtml(v)).join(' / ')}`;
       }
       if (phoneBox) {
         phoneBox.innerHTML = `<strong>Phone:</strong> ${phones.join(', ')}`;

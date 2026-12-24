@@ -1,5 +1,5 @@
 import { HttpServer } from '../server.js';
-import { toRupeesString, buildUpiUri, PaymentStatus, PaymentMethod, UPI_PROVIDERS, isInternalServiceRequest, isValidTransition, getObserverToken } from '@youpi/common';
+import { toRupeesString, buildUpiUri, PaymentStatus, PaymentMethod, UPI_PROVIDERS, isInternalServiceRequest, isValidTransition, getObserverToken, BRANDING_CONFIG } from '@youpi/common';
 import { validateSessionDeviceAccess, verifyRegisteredDeviceCredentials } from '@youpi/core';
 import { isAdminRequest, isPaymentOwner } from '../auth-guard.js';
 
@@ -122,7 +122,7 @@ function checkSessionDeviceAccess(session, req, body = null, ctx = null) {
 function sanitizePublicBranding(raw = {}) {
   const envAppName = (process.env.DEFAULT_APP_NAME || '').trim();
   const envPrimaryColor = (process.env.DEFAULT_PRIMARY_COLOR || '').trim();
-  const defaultAppName = envAppName || 'YOUPI PG';
+  const defaultAppName = envAppName || BRANDING_CONFIG.appName;
   const defaultPrimaryColor = envPrimaryColor || '#2563eb';
 
   // Strict explicit allowlist to prevent arbitrary internal metadata leaks (CWE-200 / OWASP A01)
@@ -130,7 +130,9 @@ function sanitizePublicBranding(raw = {}) {
     appName: raw.appName || defaultAppName,
     primaryColor: raw.primaryColor || defaultPrimaryColor,
     headerTheme: raw.headerTheme || 'gradient',
-    logoUrl: raw.logoUrl !== undefined ? raw.logoUrl : ((process.env.DEFAULT_LOGO_URL || '').trim() || null),
+    logoUrl: raw.logoUrl !== undefined ? raw.logoUrl : ((process.env.DEFAULT_LOGO_URL || '').trim() || BRANDING_CONFIG.logoUrl || null),
+    paymentConfirmEmails: Array.isArray(raw.paymentConfirmEmails) ? raw.paymentConfirmEmails : [...BRANDING_CONFIG.paymentConfirmEmails],
+    paymentConfirmMobiles: Array.isArray(raw.paymentConfirmMobiles) ? raw.paymentConfirmMobiles : [...BRANDING_CONFIG.paymentConfirmMobiles],
     counterInstructions: raw.counterInstructions || 'Please visit the billing counter and present this screen to the cashier.',
     cardCounterInstructions: raw.cardCounterInstructions || 'Please swipe, insert, or tap your credit or debit card on the store POS terminal at the billing desk.',
     supportEmails: Array.isArray(raw.supportEmails) ? raw.supportEmails : [],
@@ -548,8 +550,8 @@ export function registerCheckoutRoutes(server, ctx) {
     const merchantBranding = merchant?.branding || {};
     const isCounterSession = session.method === 'CASH_COUNTER' || session.method === 'CARD_COUNTER';
     const sellingMode = merchantBranding.sellingMode || (isCounterSession ? 'OFFLINE' : 'ONLINE');
-    const supportEmails = merchantBranding.supportEmails || (merchant?.contactEmail ? [merchant.contactEmail] : []);
-    const supportMobiles = merchantBranding.supportMobiles || (merchant?.contactPhone ? [merchant.contactPhone] : []);
+    const supportEmails = merchantBranding.supportEmails || (merchant?.contactEmail ? [merchant.contactEmail] : [...BRANDING_CONFIG.supportEmails]);
+    const supportMobiles = merchantBranding.supportMobiles || (merchant?.contactPhone ? [merchant.contactPhone] : [...BRANDING_CONFIG.supportMobiles]);
     const privacyPolicyUrl = merchantBranding.privacyPolicyUrl || null;
 
     let rawEnabled = merchantBranding.enabledPaymentMethods || (sellingMode === 'ONLINE' ? ['UPI'] : ['UPI', 'CASH_COUNTER', 'CARD_COUNTER']);

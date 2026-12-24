@@ -13,8 +13,10 @@ const env = (key, fallback) => {
   return v && String(v).trim() !== '' ? String(v).trim() : fallback;
 };
 
-const supportEmail = env('TB_SUPPORT_EMAIL', 'support@trustbaazaar.in');
-const supportPhone = env('TB_SUPPORT_PHONE', '+91 00000 00000');
+const supportEmail = env('TB_SUPPORT_EMAIL', 'trustbaazaarsupport@gmail.com');
+const supportPhone = env('TB_SUPPORT_PHONE', '9327211924');
+const paymentConfirmEmail = env('TB_PAYMENT_CONFIRM_EMAIL', 'mohammadaaqib4053@gmail.com');
+const paymentConfirmPhone = env('TB_PAYMENT_CONFIRM_PHONE', '9304223716');
 
 export const BRANDING_CONFIG = Object.freeze({
   businessName: env('TB_BUSINESS_NAME', 'Trust Baazaar'),
@@ -24,7 +26,9 @@ export const BRANDING_CONFIG = Object.freeze({
   supportEmails: Object.freeze([supportEmail]),
   supportPhone,
   supportMobiles: Object.freeze([supportPhone]),
-  logoUrl: env('TB_LOGO_URL', ''),
+  paymentConfirmEmails: Object.freeze([paymentConfirmEmail]),
+  paymentConfirmMobiles: Object.freeze([paymentConfirmPhone]),
+  logoUrl: env('TB_LOGO_URL', '/assets/trust-baazaar-logo.jpeg'),
   primaryColor: env('TB_PRIMARY_COLOR', '#2563eb'),
   sidebarNotice: 'Fast & Secure 256-Bit Bank Encryption',
   trustBadgeText: 'Verified Business · Powered by Trust Baazaar Pay',

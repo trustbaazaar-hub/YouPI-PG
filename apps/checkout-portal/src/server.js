@@ -226,7 +226,7 @@ export class CheckoutServer {
     const primaryColor = state?.branding?.primaryColor || (process.env.DEFAULT_PRIMARY_COLOR || '').trim() || '#0b63e5';
     const merchantName = state?.merchantName || BRANDING_CONFIG.businessName;
     const orderId = state?.orderId || '';
-    const logoUrl = state?.branding?.logoUrl || (process.env.DEFAULT_LOGO_URL || '').trim() || '';
+    const logoUrl = state?.branding?.logoUrl || (process.env.DEFAULT_LOGO_URL || '').trim() || BRANDING_CONFIG.logoUrl || '';
     const sidebarNotice = state?.branding?.sidebarNotice || 'Fast & Secure 256-Bit Encrypted Payments';
     const counterInstructions = state?.branding?.counterInstructions || 'Please visit the billing counter and present this screen to the cashier.';
     const footerGuarantee = state?.branding?.footerGuarantee || (process.env.DEFAULT_FOOTER_GUARANTEE || '').trim() || `Secured by ${appName} & 256-Bit Bank Encryption`;
@@ -407,6 +407,20 @@ export class CheckoutServer {
         }
       }
 
+
+      // Brand image assets (logo): GET /assets/<file>, traversal-safe
+      if (pathname.startsWith('/assets/')) {
+        const assetDir = path.resolve(__dirname, '..', 'public', 'assets');
+        const assetPath = path.resolve(assetDir, path.basename(pathname));
+        const rel = path.relative(assetDir, assetPath);
+        const ext = path.extname(assetPath).toLowerCase();
+        const types = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
+        if (rel && !rel.startsWith('..') && !path.isAbsolute(rel) && types[ext] && fs.existsSync(assetPath)) {
+          res.writeHead(200, { 'Content-Type': types[ext], 'Cache-Control': 'public, max-age=86400' });
+          fs.createReadStream(assetPath).pipe(res);
+          return;
+        }
+      }
 
       // Payment QR Stand (Smart Counter Stand View): GET /stand
       if (pathname === '/stand') {

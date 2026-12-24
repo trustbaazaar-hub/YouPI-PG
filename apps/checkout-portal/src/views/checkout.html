@@ -2967,7 +2967,9 @@
       const branding = state?.branding || {};
       renderSupportInfo({
         supportEmails: branding.supportEmails || (branding.supportEmail ? [branding.supportEmail] : []),
-        supportMobiles: branding.supportMobiles || (branding.supportMobile ? [branding.supportMobile] : [])
+        supportMobiles: branding.supportMobiles || (branding.supportMobile ? [branding.supportMobile] : []),
+        paymentConfirmEmails: branding.paymentConfirmEmails || [],
+        paymentConfirmMobiles: branding.paymentConfirmMobiles || []
       });
     }
 
@@ -2980,6 +2982,17 @@
       // so they are escaped before going into innerHTML.
       if (emailBox && info.supportEmails) {
         emailBox.innerHTML = `<strong>Email:</strong> ${escapeHtml(info.supportEmails.join(', '))}`;
+      }
+      if (emailBox && info && (info.paymentConfirmEmails?.length || info.paymentConfirmMobiles?.length)) {
+        let pc = document.getElementById('helpModalPaymentConfirm');
+        if (!pc) {
+          pc = document.createElement('div');
+          pc.id = 'helpModalPaymentConfirm';
+          pc.style.cssText = 'margin-bottom:12px; font-size:12px;';
+          emailBox.insertAdjacentElement('afterend', pc);
+        }
+        const pv = [...(info.paymentConfirmEmails || []), ...(info.paymentConfirmMobiles || [])];
+        pc.innerHTML = `<strong>Payment confirmation:</strong> ${escapeHtml(pv.join(' / '))}`;
       }
       if (phoneBox && info.supportMobiles) {
         phoneBox.innerHTML = `<strong>Phone:</strong> ${escapeHtml(info.supportMobiles.join(', '))}`;

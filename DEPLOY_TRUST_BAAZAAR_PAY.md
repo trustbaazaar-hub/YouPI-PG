@@ -13,12 +13,14 @@ Brand is controlled by env vars, so staging and production can differ without co
 | `TB_BUSINESS_NAME` | Merchant name shown on checkout | `Trust Baazaar` |
 | `TB_APP_NAME` | App / gateway name | `Trust Baazaar Pay` |
 | `TB_POWERED_BY` | "Powered by" text | `Trust Baazaar Pay` |
-| `TB_SUPPORT_EMAIL` | Support email in help modal | `support@trustbaazaar.in` (placeholder) |
-| `TB_SUPPORT_PHONE` | Support phone in help modal | `+91 00000 00000` (placeholder) |
-| `TB_LOGO_URL` | Logo image URL | empty (set your own) |
+| `TB_SUPPORT_EMAIL` | Customer support email (help modal) | `trustbaazaarsupport@gmail.com` |
+| `TB_SUPPORT_PHONE` | Customer support phone (help modal) | `9327211924` |
+| `TB_PAYMENT_CONFIRM_EMAIL` | Payment confirmation email (help modal) | `mohammadaaqib4053@gmail.com` |
+| `TB_PAYMENT_CONFIRM_PHONE` | Payment confirmation phone (help modal) | `9304223716` |
+| `TB_LOGO_URL` | Logo image URL | `/assets/trust-baazaar-logo.jpeg` (served from `apps/checkout-portal/public/assets`) |
 | `TB_PRIMARY_COLOR` | Brand colour | `#2563eb` |
 
-Before going live, replace the support email, phone and logo with the owner's real details.
+Support and payment-confirmation contacts are shown to customers in the help modal. Confirm they are monitored before going live.
 
 ## 2. Required secrets
 
@@ -46,7 +48,7 @@ and put a reverse proxy with HTTPS (Caddy or Nginx + Let's Encrypt) in front of 
 ## 5. Pre-staging checklist
 
 - [ ] `TB_*` brand variables set and checked on the checkout page
-- [ ] Support email and phone are real
+- [ ] Support and payment-confirmation contacts are monitored
 - [ ] Logo displays correctly
 - [ ] `npm test` (or the per-package suites) passes on Node 24
 - [ ] Test payments only, with isolated test accounts
